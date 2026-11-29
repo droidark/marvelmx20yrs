@@ -8,6 +8,15 @@
   position: relative;
 }
 
+.blog-hero-space--home {
+  --blog-hero-image: url('https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhRIFWd7rEB5YE_b3jTzaPwsDn5RwQxWb0hixU1qVb8ls-fbgulrvW6nriRMrXL-P-WMa1f6r3_Jfbub6KutR9Dxp3vUuZUCUZQ3GNDPBycor6mgyVgi1faFxGsIrNL3lbsuK4C8SMbQvkOglLJHnnx4W1bs8nvU2vfzwo5bNEw-4fsFJuDLjLUWH-G9NzZ/s1600/devyat-cyberpunk-4k.webp');
+  --blog-hero-overlay: linear-gradient(rgb(0 0 0 / 12%), rgb(0 0 0 / 12%));
+}
+
+.blog-hero-space--post {
+  --blog-hero-overlay: linear-gradient(rgb(10 18 26 / 17%), rgb(10 18 26 / 29%));
+}
+
 .blog-hero-background {
   position: absolute;
   inset: 0;
@@ -17,7 +26,12 @@
     content: '';
     position: fixed;
     inset: 0;
-    background: url('/blog-assets/Emerald%20Fog%20Over%20a%20Rainy%20City.png') center / cover no-repeat;
+    background-image:
+      var(--blog-hero-overlay, none),
+      var(--blog-hero-image, url('/blog-assets/Emerald%20Fog%20Over%20a%20Rainy%20City.png'));
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
   }
 }
 
