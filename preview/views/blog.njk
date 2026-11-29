@@ -1,0 +1,94 @@
+{% from "blog-data.njk" import posts %}
+
+<main id="blog-posts" aria-labelledby="blog-title">
+  <h1 id="blog-title" class="visually-hidden">Right Sidebar</h1>
+  <p data-blogger-empty role="status" lang="es-MX" hidden>Todavía no hay publicaciones.</p>
+
+  {% for post in posts %}
+    {% set postUrl = playerx + "/" + post.slug + "/" %}
+    {% set postHref = post.localPath or postUrl %}
+    {% set isCallout = post.quote or post.link %}
+    {% set hasCover = not isCallout and not post.youtubeId and (post.images | length == 1) %}
+    <article class="blog-post{% if isCallout %} blog-post--callout{% endif %}" data-blogger-card>
+      {% if post.quote %}
+        <span class="blog-quote-icon" aria-hidden="true" data-blogger-demo>“</span>
+        <h2 class="visually-hidden" data-blogger-demo>{{ post.title }}</h2>
+        <blockquote cite="{{ postUrl }}" data-blogger-demo><a href="{{ postUrl }}">{{ post.quote }}</a></blockquote>
+      {% elif post.link %}
+        <span class="blog-link-icon" aria-hidden="true" data-blogger-demo></span>
+        <h2 data-blogger-demo><a href="{{ postUrl }}">{{ post.title }}</a></h2>
+      {% elif post.youtubeId %}
+        <div class="ratio ratio-16x9" data-blogger-demo>
+          <iframe
+            src="https://www.youtube-nocookie.com/embed/{{ post.youtubeId }}"
+            title="{{ post.videoTitle }}"
+            loading="lazy"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen
+          ></iframe>
+        </div>
+      {% elif post.images | length > 1 %}
+        <div class="carousel slide blog-gallery" id="blog-gallery-{{ post.slug }}" role="group" aria-label="{{ post.title }} gallery" data-blogger-demo>
+          <div class="carousel-inner">
+            {% for image in post.images %}
+              <div class="carousel-item{% if loop.first %} active{% endif %}">
+                <a class="blog-post-image" href="{{ postHref }}">
+                  <img src="{{ assets }}/{{ image }}" width="1300" height="730" alt="{{ post.title }} — image {{ loop.index }}" loading="lazy">
+                </a>
+              </div>
+            {% endfor %}
+          </div>
+          <button class="carousel-control-prev" type="button" data-bs-target="#blog-gallery-{{ post.slug }}" data-bs-slide="prev" aria-label="Previous image">
+            <span class="blog-chevron blog-chevron--left" aria-hidden="true"></span>
+          </button>
+          <button class="carousel-control-next" type="button" data-bs-target="#blog-gallery-{{ post.slug }}" data-bs-slide="next" aria-label="Next image">
+            <span class="blog-chevron" aria-hidden="true"></span>
+          </button>
+        </div>
+      {% endif %}
+
+      <a class="blog-post-image" data-blogger-cover href="{{ postHref }}" aria-label="{{ post.title }}"{% if not hasCover %} hidden{% endif %}>
+        <img{% if hasCover %} src="{{ assets }}/{{ post.images[0] }}"{% endif %} width="1300" height="730" alt=""{% if not loop.first %} loading="lazy"{% endif %}>
+      </a>
+
+      <div class="blog-post-copy"{% if isCallout %} hidden{% endif %}>
+        <a class="blog-category" href="{{ playerx }}/category/epic/" data-blogger-demo>epic</a>
+        <span class="blog-category" data-blogger-labels hidden></span>
+        <h2><a href="{{ postHref }}" data-blogger-title>{{ post.title }}</a></h2>
+        <p data-blogger-content>{% if not isCallout %}Maecenas tempus, tellus eget condimentum rhoncus, sem quam semper libero, sit amet adipiscing sem neque sed ipsum. Nam quam nunc, blandit vel, luctus pulvinar, hendrerit id, lorem. Maecenas nec odio et ante tincidunt tempus. Donec vitae sapien ut libero venenatis faucibus. Nullam quis ante. Etiam sit amet orci eget eros faucibus tincidunt.{% endif %}</p>
+
+        <div class="blog-post-meta">
+          <div class="blog-post-details">
+            <div class="blog-post-byline" lang="en">
+              <a class="blog-post-date" href="{{ playerx }}/2018/06/" data-blogger-date-link>
+                <time data-blogger-date datetime="2018-06-04">June 4, 2018</time>
+              </a>
+              <span class="blog-post-author" data-blogger-author>by <a href="{{ playerx }}/author/oyakodon-sama/">oyakodon-sama</a></span>
+            </div>
+            <a class="blog-comments" href="{{ postHref }}#respond" lang="en" data-blogger-comments>
+              <span class="blog-comment-icon" aria-hidden="true"></span><span data-comment-count>0</span><span class="visually-hidden"> comments</span>
+            </a>
+            {% if not isCallout %}
+              <button class="blog-like" type="button" data-blog-like="{{ post.slug }}" data-like-count="{{ post.likes }}" aria-label="Like {{ post.title }}" aria-pressed="false" data-blogger-demo><span class="blog-heart" aria-hidden="true">♡</span><span data-like-total>{{ post.likes }}</span></button>
+            {% endif %}
+          </div>
+          {% if not isCallout %}
+            <div class="blog-share" aria-label="Share {{ post.title }}" data-blogger-demo>
+              <a href="https://www.facebook.com/sharer.php?u={{ postUrl | urlencode }}" target="_blank" rel="noopener" aria-label="Share on Facebook">&#xf082;</a>
+              <a href="https://twitter.com/intent/tweet?url={{ postUrl | urlencode }}" target="_blank" rel="noopener" aria-label="Share on X">&#xf081;</a>
+              <a href="https://vk.com/share.php?url={{ postUrl | urlencode }}" target="_blank" rel="noopener" aria-label="Share on VK">&#xf189;</a>
+            </div>
+          {% endif %}
+        </div>
+      </div>
+    </article>
+  {% endfor %}
+
+  <nav class="blog-pagination" aria-label="Blog pages" data-blogger-demo>
+    <span aria-current="page">1</span>
+    <a href="{{ playerx }}/blog/right-sidebar/page/2/">2</a>
+    <a href="{{ playerx }}/blog/right-sidebar/page/3/">3</a>
+    <a href="{{ playerx }}/blog/right-sidebar/page/2/" aria-label="Next page"><span class="blog-chevron" aria-hidden="true"></span></a>
+  </nav>
+</main>

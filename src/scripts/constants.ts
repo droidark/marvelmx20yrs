@@ -1,0 +1,12 @@
+export const BACK_TO_TOP_THRESHOLD = 1000;
+export const BLOG_ID = "5068127993713762014";
+export const MAX_POSTS_PER_PAGE = 5;
+export const ORDER_BY = "published";
+export const FETCH_IMAGES = true;
+export const POPULAR_POST_IDS = [
+    '7698814076040322237',
+    '1268354483577961111',
+    '4659627836295654807',
+    '3680469953476856091',
+    '7489375345868306974',
+];

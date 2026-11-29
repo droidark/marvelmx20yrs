@@ -1,0 +1,16 @@
+.site-social {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0 24px;
+  font: 13px/1.5 'Header Brands';
+  color: #fff;
+
+  a {
+    color: inherit;
+    text-decoration: none;
+
+    &:is(:hover, :focus-visible) { color: var(--social-accent); }
+  }
+}

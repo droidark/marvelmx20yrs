@@ -1,0 +1,11 @@
+{% extends "blog-layout.njk" %}
+
+{% block blogHero %}
+  <div class="blog-hero-space blog-hero-space--with-background" aria-hidden="true">
+    <div class="blog-hero-background"></div>
+  </div>
+{% endblock %}
+
+{% block blogMain %}
+  {% include "blog.njk" %}
+{% endblock %}

@@ -1,0 +1,73 @@
+{% from "blog-data.njk" import categories, topArticles, matches %}
+
+<aside class="blog-sidebar" aria-label="Blog sidebar">
+  <section class="blog-author" aria-labelledby="blog-author">
+    <a href="{{ playerx }}/author/demoncleaner/" aria-label="demoncleaner profile">
+      <img src="{{ assets }}/user-img-3.webp" width="380" height="380" alt="">
+    </a>
+    <div class="blog-author-copy">
+      <h2 id="blog-author"><a href="{{ playerx }}/author/demoncleaner/">demoncleaner</a></h2>
+      <p>Maecenas tempus, tellus eget luctus vel condimentum rhoncus, sem quam semper libero, sit amet adipiscing sem neque sed ipsum, nam quam nunc.</p>
+    </div>
+  </section>
+
+  <form class="blog-search" action="{{ playerx }}/" method="get" role="search" aria-label="Search blog">
+    <label for="blog-search" class="visually-hidden">Search for</label>
+    <input type="search" id="blog-search" name="s" placeholder="Type Your Search" required>
+    <button type="submit" aria-label="Search"><span class="blog-search-icon" aria-hidden="true"></span></button>
+  </form>
+
+  <section aria-labelledby="blog-categories">
+    <h2 class="blog-widget-title" id="blog-categories">Categories</h2>
+    <ul class="blog-widget-list blog-categories">
+      {% for category in categories %}
+        <li><a href="{{ playerx }}/category/{{ category.slug }}/">{{ category.name }}</a></li>
+      {% endfor %}
+    </ul>
+  </section>
+
+  <section aria-labelledby="blog-top-articles">
+    <h2 class="blog-widget-title" id="blog-top-articles">Top Articles</h2>
+    <ul class="blog-widget-list" data-top-articles>
+      {% for index in range(5) %}
+        {% set post = topArticles[index] %}
+        <li{% if not post %} hidden{% endif %}>
+          <a class="blog-top-article"{% if post %} href="{{ playerx }}/{{ post.slug }}/"{% endif %}>
+            <img{% if post %} src="{{ assets }}/{{ post.thumb }}"{% else %} hidden{% endif %} width="150" height="150" alt="" loading="lazy">
+            <div>
+              <h3>{{ post.title }}</h3>
+              <time{% if post %} datetime="2018-06-03"{% else %} hidden{% endif %}>{% if post %}June 3, 2018{% endif %}</time>
+            </div>
+          </a>
+        </li>
+      {% endfor %}
+    </ul>
+  </section>
+
+  <section aria-labelledby="blog-matches">
+    <h2 class="blog-widget-title" id="blog-matches">Trending Matches</h2>
+    <ul class="blog-widget-list">
+      {% for match in matches %}
+        <li>
+          <a class="blog-match" href="{{ playerx }}/match-item/{{ match.slug }}/">
+            <span class="blog-match-crests" aria-hidden="true">
+              <img src="{{ assets }}/team{{ match.crests[0] }}-banner.webp" width="144" height="190" alt="" loading="lazy">
+              <span>VS</span>
+              <img src="{{ assets }}/team{{ match.crests[1] }}-banner.webp" width="144" height="190" alt="" loading="lazy">
+            </span>
+            <span class="blog-match-info">
+              <span class="blog-match-teams">{{ match.home }} <small>VS</small> {{ match.away }}</span>
+              <time datetime="{{ match.datetime }}">{{ match.date }}</time>
+            </span>
+            {% if match.score %}<strong class="blog-match-score">{{ match.score }}</strong>{% endif %}
+          </a>
+        </li>
+      {% endfor %}
+    </ul>
+  </section>
+
+  <section aria-labelledby="blog-twitter">
+    <h2 class="blog-widget-title" id="blog-twitter">Twitter Feed</h2>
+    <a class="blog-feed-link" href="https://twitter.com/QodeInteractive">View Qode Interactive on X</a>
+  </section>
+</aside>

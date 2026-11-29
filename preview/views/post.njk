@@ -1,0 +1,43 @@
+{% extends "blog-layout.njk" %}
+{% from "blog-data.njk" import starcraftPost %}
+
+{% block pageTitle %}{{ starcraftPost.title }}{% endblock %}
+
+{% block blogMain %}
+  <main class="edgtf-blog-holder edgtf-blog-single edgtf-blog-single-standard" aria-labelledby="post-title">
+    <article class="blog-post blog-single-post">
+      <div class="blog-post-image">
+        <img src="{{ assets }}/{{ starcraftPost.images[0] }}" width="1300" height="730" alt="Players competing in a gaming tournament">
+      </div>
+      <div class="blog-post-copy">
+        <div class="blog-single-meta">
+          <a href="{{ playerx }}/2018/06/"><time datetime="2018-06-04">June 4, 2018</time></a>
+          <span>by <a href="{{ playerx }}/author/oyakodon-sama/">oyakodon-sama</a></span>
+          <a class="blog-category" href="{{ playerx }}/category/epic/">epic</a>
+        </div>
+
+        <h1 id="post-title">{{ starcraftPost.title }}</h1>
+
+        <div class="blog-single-prose">
+          <p>Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Aenean commodo ligula eget dolor. Cum sociis theme natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus. Aliquam lorem ante, dapibus in, viverra quis, feugiat a, tellus. Phasellus viverra nulla ut metus varius dius laoreet. Etiam ultricies nisi vel augue. Curabitur dui ullamcorper ultricies nisi nam eget.</p>
+          <blockquote>Donec quam felis, ultricies nec, pellentesque eu, pretium quis, sem. Nulla consequat massa quis enim. Donec pede justo fringilla vel.</blockquote>
+          <p>Aliquam lorem ante, dapibus in, viverra quis, feugiat a, tellus. Phasellus viverra nulla ut metus varius laoreet. Quisque rutrum. Aenean imperdiet. Etiam ultricies nisi vel augue. Curabitur ullamcorper ultricies nisi. Nam eget dui. Etiam rhoncus. Maecenas tempus, tellus eget condimentum rhoncus, sem quam semper libero sit amet augue velit cursus nunc.</p>
+
+          <div class="blog-single-images">
+            <img src="{{ assets }}/blog-single-img-1.webp" width="800" height="445" alt="A battle in a forest clearing" loading="lazy">
+            <img src="{{ assets }}/blog-single-img-2.webp" width="800" height="445" alt="Players defending a lane near a stone staircase" loading="lazy">
+            <img src="{{ assets }}/blog-single-img-3.webp" width="800" height="445" alt="A purple area-of-effect ability in a battle" loading="lazy">
+          </div>
+
+          <p>Nam quam nunc, blandit vel, luctus pulvinar, hendrerit id, lorem. Maecenas nec odio et ante tincidunt tempus. Donec vitae sapien ut libero venenatis faucibus. Nullam quis ante. Etiam sit amet orci eget eros faucibus tincidunt. Duis leo curabitur ullamcorper ultricies nisi. Nam eget dui. Etiam rhoncus maecenas tempus, tellus eget condimentum rhoncus.</p>
+        </div>
+      </div>
+    </article>
+
+    <nav class="blog-single-navigation" aria-label="Post navigation">
+      <a href="{{ playerx }}/demon-cleaner/" rel="prev"><span class="blog-chevron blog-chevron--left" aria-hidden="true"></span>Previous</a>
+    </nav>
+
+    <h2 class="blog-widget-title blog-comment-title" id="respond">Add Comment</h2>
+  </main>
+{% endblock %}

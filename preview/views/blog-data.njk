@@ -1,0 +1,31 @@
+{% set starcraftPost = { title: "Starcraft Tournament", slug: "starcraft-tournament", images: ["blog-1-img-3.webp"], likes: 116, localPath: "/post" } %}
+
+{% set posts = [
+  starcraftPost,
+  { title: "Demon Cleaner", slug: "demon-cleaner", quote: "I am the demoncleaner, here to save the day. I get the back one, important they'll always stay..." },
+  { title: "Dota Madness", slug: "dota-madness", images: ["blog-1-img-2.webp", "blog-1-img-6.webp"], likes: 37 },
+  { title: "Dangerzone Path", slug: "dangerzone-path", link: true },
+  { title: "Digital Frenzy", slug: "digital-frenzy", youtubeId: "TLkA0RELQ1g", videoTitle: "Elephants Dream", likes: 57 }
+] %}
+
+{% set categories = [
+  { name: "Epic", slug: "epic" },
+  { name: "Esports", slug: "esports" },
+  { name: "Legendary", slug: "legendary" },
+  { name: "Online", slug: "online" },
+  { name: "Single Player", slug: "single-player" }
+] %}
+
+{% set topArticles = [
+  { title: "Dagon Shrine", slug: "dagon-shrine", thumb: "blog-slider-img-3-150x150.webp" },
+  { title: "A Mage’s Staff", slug: "a-mages-staff", thumb: "blog-slider-img-1-150x150.webp" },
+  { title: "The Purification", slug: "the-purification", thumb: "blog-slider-img-2-150x150.webp" }
+] %}
+
+{% set matches = [
+  { slug: "battle-creek-onslaught", home: "Kaiju Red", away: "Lionhearts", crests: [1, 2], date: "26th Nov 2019, 15:00", datetime: "2019-11-26T15:00" },
+  { slug: "blood-on-the-ice", home: "Teuton Sons", away: "Warmongers", crests: [3, 6], date: "28th Dec 2019, 18:00", datetime: "2019-12-28T18:00" },
+  { slug: "glory-of-the-dead", home: "Kaiju Red", away: "Eldritch", crests: [1, 4], date: "26th Aug 2020, 15:00", datetime: "2020-08-26T15:00" },
+  { slug: "legendary-battles", home: "Teuton Sons", away: "Eldritch", crests: [3, 4], date: "10th Dec 2018, 12:00", datetime: "2018-12-10T12:00" },
+  { slug: "nay-corral-gundown", home: "Hacksaw", away: "Kaiju Red", crests: [7, 1], date: "4th Jun 2018, 12:00", datetime: "2018-06-04T12:00", score: "10:15" }
+] %}

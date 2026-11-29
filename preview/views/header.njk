@@ -1,0 +1,117 @@
+{% from "header-menu.njk" import menu %}
+{% from "social-links.njk" import socialLinks %}
+{% set playerx = "https://playerx.qodeinteractive.com" %}
+{% set assets = "/header-assets" %}
+
+{% macro icon(name) %}
+  <span class="header-icon header-icon--{{ name }}" aria-hidden="true"><i></i><i></i></span>
+{% endmacro %}
+
+{% macro menuList(items, id, mobile = false, top = true) %}
+  <ul{% if not top %} id="{{ id }}"{% endif %} class="header-menu{% if top %} header-menu--root{% endif %}">
+    {% for item in items %}
+      {% set itemId = id + "-" + loop.index %}
+      <li{% if item.current %} class="is-current"{% endif %}>
+        {% if item.items %}
+          {% if mobile %}
+            <details>
+              <summary>{{ item.label }}</summary>
+              {{ menuList(item.items, itemId, mobile, false) }}
+            </details>
+          {% else %}
+            <button type="button" aria-expanded="false" aria-controls="{{ itemId }}">{{ item.label }}</button>
+            {{ menuList(item.items, itemId, mobile, false) }}
+          {% endif %}
+        {% else %}
+          <a href="{{ item.path if item.current else (playerx + item.path) }}"{% if item.current %} aria-current="page"{% endif %}>{{ item.label }}</a>
+        {% endif %}
+      </li>
+    {% endfor %}
+  </ul>
+{% endmacro %}
+
+{% macro desktopBar(compact = false) %}
+  {% if compact %}{% set id = "sticky" %}{% else %}{% set id = "desktop" %}{% endif %}
+  <div class="header-desktop{% if compact %} header-desktop--sticky{% endif %}"{% if compact %} inert{% endif %}>
+    <div class="header-wing header-wing--left">
+      <button class="header-action" type="button" aria-label="Open search" aria-haspopup="dialog" aria-controls="header-search">
+        {{ icon("search") }}
+      </button>
+      <div class="header-wing-inner">
+        {% if not compact %}
+          <div class="header-meta"><span>follow us on:</span>{{ socialLinks() }}</div>
+        {% endif %}
+        <nav aria-label="Main navigation">
+          {{ menuList(menu.slice(0, 3), id + "-left") }}
+        </nav>
+      </div>
+    </div>
+
+    <a class="header-logo" href="{{ playerx }}/" aria-label="PlayerX home">
+      {% if compact %}
+        <img src="{{ assets }}/logo-header.png" alt="PlayerX" width="85" height="84">
+      {% else %}
+        <img src="{{ assets }}/logo-divided-header.png" alt="PlayerX" width="169" height="168">
+      {% endif %}
+    </a>
+
+    <div class="header-wing header-wing--right">
+      <div class="header-wing-inner">
+        {% if not compact %}
+          <div class="header-meta">this is playerx, a theme for games, clans &amp; esports</div>
+        {% endif %}
+        <nav aria-label="More navigation">
+          {{ menuList(menu.slice(3), id + "-right") }}
+        </nav>
+      </div>
+      <button class="header-action" type="button" aria-label="Open side panel" aria-haspopup="dialog" aria-controls="header-panel">
+        {{ icon("menu") }}
+      </button>
+    </div>
+  </div>
+{% endmacro %}
+
+<header class="site-header" lang="en">
+  {{ desktopBar() }}
+  {{ desktopBar(true) }}
+
+  <div class="header-mobile">
+    <div class="header-mobile-bar">
+      <div class="header-mobile-grid">
+        <button class="header-action" type="button" data-bs-toggle="collapse" data-bs-target="#header-mobile-nav" aria-expanded="false" aria-controls="header-mobile-nav" aria-label="Toggle navigation">
+          {{ icon("menu") }}
+        </button>
+        <a class="header-logo" href="{{ playerx }}/" aria-label="PlayerX home">
+          <img src="{{ assets }}/logo-header.png" alt="PlayerX" width="85" height="84">
+        </a>
+      </div>
+    </div>
+    <nav class="header-mobile-nav collapse" id="header-mobile-nav" aria-label="Main navigation">
+      <div class="header-mobile-grid">{{ menuList(menu, "mobile", true) }}</div>
+    </nav>
+  </div>
+
+  <dialog class="header-search" id="header-search" aria-label="Search PlayerX">
+    <button class="header-action header-dialog-close" type="button" data-close-dialog aria-label="Close search">
+      {{ icon("close") }}
+    </button>
+    <form action="{{ playerx }}/" method="get" role="search">
+      <input type="search" name="s" placeholder="TYPE YOUR SEARCH..." aria-label="Search PlayerX" autocomplete="off" autofocus required>
+      <button class="header-action" type="submit" aria-label="Search">{{ icon("search") }}</button>
+    </form>
+  </dialog>
+
+  <dialog class="header-panel" id="header-panel" aria-label="About PlayerX">
+    <button class="header-action header-dialog-close" type="button" data-close-dialog aria-label="Close side panel">
+      {{ icon("close") }}
+    </button>
+    <a class="header-panel-logo" href="{{ playerx }}/">
+      <img src="{{ assets }}/logo-header.png" alt="PlayerX" width="85" height="84">
+    </a>
+    <hr>
+    <p>Lorem ipsum dolor sit amet, elit eget consectetuer adipiscing aenean dolor</p>
+    <hr>
+    <p>© 2018 <a href="https://qodeinteractive.com/" target="_blank" rel="noopener">Qode Interactive</a>, All Rights Reserved</p>
+    {{ socialLinks() }}
+  </dialog>
+</header>

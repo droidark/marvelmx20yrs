@@ -1,0 +1,28 @@
+{% from "social-links.njk" import socialLinks %}
+{% set playerx = "https://playerx.qodeinteractive.com" %}
+
+<footer class="site-footer" lang="en">
+  <div class="footer-inner">
+    <nav class="footer-nav" aria-label="Footer navigation">
+      <ul>
+        <li><a href="{{ playerx }}/">Home</a></li>
+        <li><a href="{{ playerx }}/about-the-clan/">About Us</a></li>
+        <li><a href="/" aria-current="page">Blog</a></li>
+        <li><a href="{{ playerx }}/product-list/">Shop</a></li>
+        <li><a href="{{ playerx }}/contact-us/">Contact Us</a></li>
+        <li><a href="{{ playerx }}/portfolio/masonry/">Portfolio</a></li>
+      </ul>
+    </nav>
+
+    <form class="footer-newsletter" aria-label="Newsletter" method="post">
+      <label class="visually-hidden" for="footer-email">Email address for the newsletter</label>
+      <div class="footer-newsletter-input">
+        <input id="footer-email" type="email" autocomplete="email" placeholder="Subscribe to our Newsletter" required>
+        <button type="submit" aria-label="Subscribe" disabled><span class="footer-envelope" aria-hidden="true"></span></button>
+      </div>
+      <p class="footer-newsletter-status" role="status"></p>
+    </form>
+
+    {{ socialLinks() }}
+  </div>
+</footer>

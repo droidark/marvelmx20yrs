@@ -1,0 +1,28 @@
+{% set playerx = "https://playerx.qodeinteractive.com" %}
+{% set assets = "/blog-assets" %}
+<!doctype html>
+<html lang="es-MX">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block pageTitle %}Right Sidebar{% endblock %} | Marvel MX</title>
+    <link rel="stylesheet" href="/marvelmx20yrs.min.css">
+    <script defer src="/marvelmx20yrs.min.js"></script>
+  </head>
+  <body id="top" tabindex="-1">
+    {% include "header.njk" %}
+    {% block blogHero %}
+      <div class="blog-hero-space" aria-hidden="true"></div>
+    {% endblock %}
+    <div class="blog-page" lang="en">
+      <div class="blog-layout">
+        {% block blogMain %}{% endblock %}
+        {% include "blog-sidebar.njk" %}
+      </div>
+      <a id="edgtf-back-to-top" href="#top" aria-label="Back to top">
+        <span class="blog-back-to-top-icon" aria-hidden="true"></span>
+      </a>
+    </div>
+    {% include "footer.njk" %}
+  </body>
+</html>

@@ -1,0 +1,106 @@
+{% set menu = [
+  { label: "Home", items: [
+    { label: "Main Home", path: "/" },
+    { label: "Development Studio", path: "/development-studio/" },
+    { label: "Portfolio Carousel", path: "/portfolio-carousel/" },
+    { label: "eSports Home", path: "/esports-home/" },
+    { label: "Parallax Home", path: "/parallax-home/" },
+    { label: "vCard", path: "/vcard/" },
+    { label: "Coming Soon", path: "/coming-soon/" },
+    { label: "Landing", path: "/landing/" }
+  ] },
+  { label: "Pages", items: [
+    { label: "About The Clan", path: "/about-the-clan/" },
+    { label: "About Me", path: "/about-me/" },
+    { label: "Our Squad", path: "/our-squad/" },
+    { label: "Match Single", path: "/match-item/nay-corral-gundown/" },
+    { label: "FAQ Page", path: "/faq-page/" },
+    { label: "Contact Us", path: "/contact-us/" }
+  ] },
+  { label: "Portfolio", items: [
+    { label: "Standard", path: "/portfolio/standard/" },
+    { label: "Gallery", path: "/portfolio/gallery/" },
+    { label: "Masonry", path: "/portfolio/masonry/" },
+    { label: "Layouts", items: [
+      { label: "Two Columns", path: "/portfolio/two-columns/" },
+      { label: "Three Columns", path: "/portfolio/three-columns/" },
+      { label: "Three Columns Wide", path: "/portfolio/three-columns-wide/" },
+      { label: "Four Columns", path: "/portfolio/four-columns/" },
+      { label: "Four Columns Wide", path: "/portfolio/four-columns-wide/" },
+      { label: "Five Columns Wide", path: "/portfolio/five-columns-wide/" }
+    ] },
+    { label: "Single", items: [
+      { label: "Small Images", path: "/portfolio-item/falls-barrow/" },
+      { label: "Small Slider", path: "/portfolio-item/the-dark-blade/" },
+      { label: "Big Images", path: "/portfolio-item/before-the-storm/" },
+      { label: "Big Slider", path: "/portfolio-item/dragon-rising/" },
+      { label: "Small Gallery", path: "/portfolio-item/the-eye-of-magnus/" },
+      { label: "Big Gallery", path: "/portfolio-item/moon-eclipse/" }
+    ] }
+  ] },
+  { label: "Blog", current: true, items: [
+    { label: "Right Sidebar", path: "/", current: true },
+    { label: "Left Sidebar", path: "/blog/left-sidebar/" },
+    { label: "No Sidebar", path: "/blog/no-sidebar/" },
+    { label: "Post Types", items: [
+      { label: "Standard", path: "/white-keep-assault/" },
+      { label: "Gallery", path: "/dota-2-tournament/" },
+      { label: "Link", path: "/black-angels/" },
+      { label: "Quote", path: "/heros-journey/" },
+      { label: "Video", path: "/a-time-travel-tale/" },
+      { label: "Audio", path: "/winners-on-esl-pro/" }
+    ] }
+  ] },
+  { label: "Shop", items: [
+    { label: "Product List", path: "/product-list/" },
+    { label: "Product Single", path: "/product/dangerzone/" },
+    { label: "Shop Layouts", items: [
+      { label: "Three Columns", path: "/product-list/three-columns/" },
+      { label: "Four Columns", path: "/product-list/four-columns/" },
+      { label: "Full Width", path: "/product-list/full-width/" }
+    ] },
+    { label: "Shop Pages", items: [
+      { label: "My Account", path: "/my-account/" },
+      { label: "Cart", path: "/cart/" },
+      { label: "Checkout", path: "/checkout/" }
+    ] }
+  ] },
+  { label: "Elements", items: [
+    { label: "Classic", items: [
+      { label: "Accordions", path: "/elements/accordions/" },
+      { label: "Tabs", path: "/elements/tabs/" },
+      { label: "Clients", path: "/elements/clients/" },
+      { label: "Buttons", path: "/elements/buttons/" },
+      { label: "Icon With Text", path: "/elements/icon-with-text/" },
+      { label: "Google Maps", path: "/elements/google-maps/" },
+      { label: "Contact Form", path: "/elements/contact-form/" }
+    ] },
+    { label: "Infographic", items: [
+      { label: "Progress Bar", path: "/elements/progress-bar/" },
+      { label: "Counters", path: "/elements/counters/" },
+      { label: "Countdown", path: "/elements/countdown/" },
+      { label: "Pie Chart", path: "/elements/pie-chart/" },
+      { label: "Image Gallery", path: "/elements/image-gallery/" },
+      { label: "Blog List", path: "/elements/blog-list/" },
+      { label: "Shop List", path: "/elements/shop-list/" }
+    ] },
+    { label: "Presentation", items: [
+      { label: "Team", path: "/elements/team/" },
+      { label: "Testimonials", path: "/elements/testimonials/" },
+      { label: "Parallax Section", path: "/elements/parallax-section/" },
+      { label: "Match List", path: "/elements/match-list/" },
+      { label: "Stream Box", path: "/elements/stream-box/" },
+      { label: "Video Button", path: "/elements/video-button/" },
+      { label: "Portfolio List", path: "/elements/portfolio-list/" }
+    ] },
+    { label: "Typography", items: [
+      { label: "Headings", path: "/elements/headings/" },
+      { label: "Columns", path: "/elements/columns/" },
+      { label: "Section Title", path: "/elements/section-title/" },
+      { label: "Blockquote", path: "/elements/blockquote/" },
+      { label: "Dropcaps & Highlights", path: "/elements/dropcaps-highlights/" },
+      { label: "Separators", path: "/elements/separators/" },
+      { label: "Custom Fonts", path: "/elements/custom-fonts/" }
+    ] }
+  ] }
+] %}
